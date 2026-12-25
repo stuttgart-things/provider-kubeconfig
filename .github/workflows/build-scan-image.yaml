@@ -34,6 +34,8 @@ jobs:
           echo "commit=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
 
       - name: Build & push to ttl.sh
+        # ttl.sh sometimes accepts an upload and never finishes it.
+        timeout-minutes: 15
         uses: dagger/dagger-for-github@v8.4.1
         with:
           version: "0.20.0"
